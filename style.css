@@ -1,0 +1,173 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY : PROFESSIONAL TECH BLUE ================= */
+body {
+  font-family: 'Arial', sans-serif;
+  color: #e0e7ff;
+  line-height: 1.6;
+  overflow-x: hidden;
+
+  background-color: #0b1c2d;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(59,130,246,0.25), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(14,165,233,0.22), transparent 45%),
+    linear-gradient(135deg, #0b1c2d 0%, #102a43 45%, #0b1c2d 100%);
+
+  background-attachment: fixed;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    linear-gradient(rgba(11,28,45,0.85), rgba(11,28,45,0.85)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(59,130,246,0.08) 0px,
+      rgba(59,130,246,0.08) 1px,
+      transparent 1px,
+      transparent 80px
+    );
+
+  animation: heroZoom 1.6s ease-out forwards;
+}
+
+.hero-title {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: heroSlideDown 1.2s ease-out forwards;
+}
+
+.hero-tagline {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  opacity: 0.85;
+  animation: heroFadeUp 1.6s ease-out forwards;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+/* ================= CARDS ================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(30,64,175,0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(70px) scale(0.95);
+  transition: all 0.9s ease;
+}
+
+.card.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card:hover {
+  transform: translateY(-14px) scale(1.05);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+}
+
+.card h3 {
+  color: #93c5fd;
+  margin-bottom: 10px;
+}
+
+.card p {
+  opacity: 0.9;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 26px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #020617;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(59,130,246,0.9);
+}
+
+/* ================= ADVANCED SCROLL ANIMATION ================= */
+.scroll {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 0.9s ease-out;
+}
+
+.scroll.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ================= HERO KEYFRAMES ================= */
+@keyframes heroSlideDown {
+  from { opacity: 0; transform: translateY(-60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroZoom {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.1rem; }
+  .hero-tagline { font-size: 1.2rem; }
+}
+/* ================= FOOTER ================= */
+.site-footer {
+  margin-top: 60px;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #c7d2fe;
+  background: rgba(11,28,45,0.6);
+  border-top: 1px solid rgba(59,130,246,0.3);
+}
+
+.site-footer strong {
+  color: #93c5fd;
+}
